@@ -20,7 +20,7 @@
 
 ## txsure
 
-txsure is self-hosted payment verification for bank transfers. Your backend creates a session and redirects the payer to a hosted checkout page; they pay in their bank app or mobile wallet and submit the reference, txsure runs pluggable bank adapters where verification is available, you approve or reject from the dashboard or connected bots, and your server receives a signed webhook.
+txsure is the missing payment layer for bank transfers. Your backend creates a session and redirects the payer to a hosted checkout page; they pay in their bank app or mobile wallet and submit the reference, txsure runs pluggable bank adapters where checks are available, you approve or reject from the dashboard or connected bots, and your server receives a signed webhook.
 
 It never holds or moves money, runs no hosted cloud, and sends no telemetry. One Docker image, your database, your keys.
 
