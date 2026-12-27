@@ -46,11 +46,12 @@ body:
       label: Area
       options:
         - API (apps/api)
-        - Dashboard (apps/web)
-        - Checkout (apps/web, public page)
+        - Dashboard (apps/application)
+        - Checkout (apps/application, public page)
         - SDK (packages/sdk)
         - Webhooks / jobs
-        - Telegram bot
+        - Bank adapters
+        - Bots
         - Docker / self-hosting
         - Docs
         - Not sure

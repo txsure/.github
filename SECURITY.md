@@ -1,65 +1,41 @@
-# Security policy
+# Security Policy
 
-txsure handles API keys, webhook signing secrets, bank account details, and payer
-submissions. We take reports seriously and we will not pursue or penalise anyone who
-reports a vulnerability in good faith.
+## Reporting a Vulnerability
 
-## Reporting a vulnerability
+Do not disclose vulnerabilities publicly or open a public issue.
 
-**Do not open a public issue.** Use GitHub's private advisory form:
+Report privately via [GitHub Security Advisories](https://github.com/txsure/txsure/security/advisories/new) and include:
 
-<https://github.com/txsure/txsure/security/advisories/new>
+- Affected component (`apps/api`, `apps/application`, `packages/sdk`, `packages/banks`, Docker image, or install script)
+- Version, image tag, or commit hash
+- Steps to reproduce or a proof of concept
+- Potential impact and any suggested mitigation
 
-That channel is visible only to you and the maintainers. If GitHub is unavailable,
-contact a maintainer directly through their GitHub profile.
+We will respond within 72 hours. Once confirmed, we will release a patch as soon as possible and coordinate public disclosure after the fix ships (or after 90 days if unresolved). You will be credited unless you ask otherwise.
 
-Please include:
+## Supported Versions
 
-- the affected component (`apps/api`, `apps/web`, `packages/sdk`, Docker image)
-- the version, image tag, or commit
-- what an attacker can do, and the conditions required
-- reproduction steps or a proof of concept, if you have one
+txsure is pre-1.0. Security fixes land on `main` and ship in the next tagged release and Docker image. Self-hosted operators should pin an image tag and upgrade promptly on security releases.
 
-## What to expect
+## Scope
 
-| Stage | Target |
-|---|---|
-| Acknowledgement | within 3 working days |
-| Initial assessment and severity | within 7 working days |
-| Fix or mitigation plan shared with you | within 30 days |
-| Public advisory | after a fix ships, coordinated with you |
+In scope:
 
-We will credit you in the advisory unless you ask us not to.
+- Authentication, sessions, and `better-auth` configuration
+- API key issuance, storage, and verification
+- Webhook signing, verification, replay protection, and SSRF controls
+- Public checkout (`/c/:id`): session isolation, uploads, and enumeration
+- Bank receipt verification logic and outbound request handling
+- Secret handling in the Docker image, `scripts/install.sh`, and `.env` generation
+- Cross-tenant or cross-merchant data exposure
 
-## Supported versions
+Out of scope:
 
-txsure is pre-1.0. Security fixes land on `main` and ship in the next tagged release or
-Docker image. If you self-host, pin an image tag and upgrade when a security release is
-published.
+- Self-hosted misconfigurations (exposed Postgres/Redis ports, weak or shared secrets, missing TLS)
+- Social engineering, spam, physical access, or volumetric DoS
+- Public dependency advisories without a txsure-specific exploit path
+- Automated scanner output without a working reproduction
 
-## In scope
+## A Note on Funds
 
-- Authentication and session handling, including better-auth configuration
-- API key issuance, storage, and comparison
-- Webhook signing, verification, and replay protection
-- The public checkout page (`/c/:id`): session isolation, uploads, enumeration
-- Receipt verification logic and SSRF reachability of bank endpoints
-- Secret handling in the Docker image, install script, and generated `.env`
-- Anything that would let one merchant instance read another merchant's data
-
-## Out of scope
-
-- Vulnerabilities in dependencies that are already public, without a txsure-specific
-  impact path (report them upstream; our Dependabot config will pick up advisories)
-- Misconfiguration of your own deployment: open Postgres or Redis ports, a shared
-  `BETTER_AUTH_SECRET`, missing TLS, or an exposed `.env`
-- Social engineering, spam, or physical access
-- Denial of service from traffic volume alone
-- Automated scanner output with no demonstrated impact
-
-## A note on funds
-
-txsure does not process, hold, or transfer money. A payment is a bank transfer between the
-payer and the merchant, verified by a human. Compromising a txsure instance cannot drain
-funds by itself, but it can let an attacker approve fraudulent submissions or read payer
-data — treat it as sensitive.
+txsure never processes, holds, or transfers money—funds go directly from payer to merchant bank account. A compromise cannot drain funds directly, but it can approve fraudulent submissions or expose payer data.
