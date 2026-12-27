@@ -18,12 +18,12 @@
   </p>
 </div>
 
-## txsure
+## Txsure
 
 txsure is the missing payment layer for bank transfers. Your backend creates a session and redirects the payer to a hosted checkout page; they pay in their bank app or mobile wallet and submit the reference, txsure runs pluggable bank adapters where checks are available, you approve or reject from the dashboard or connected bots, and your server receives a signed webhook.
 
 It never holds or moves money, runs no hosted cloud, and sends no telemetry. One Docker image, your database, your keys.
 
-### Why txsure
+### Why Txsure
 
 In markets where people pay by bank transfer, every team rebuilds the same manual loop: show an account number, collect a transaction ref and screenshot, verify it by hand, and reconcile orders in chat threads. txsure turns that into a hosted checkout page, an enforced state machine, and signed webhooks—without handing your payment records to a third party. Built first for Ethiopia, designed to scale across Africa through pluggable adapters.
